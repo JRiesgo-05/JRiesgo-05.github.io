@@ -22,15 +22,28 @@ const publicFolderIndex = {
 	},
 };
 
+const site = 'https://thamiah.com';
+
+// Plain HTML pages in public/. Astro doesn't see them, so list new ones here for the sitemap.
+const staticPages = [
+	'/workshops/agent-building/',
+	'/workshops/ai-fluency/',
+	'/examples/ask-for-ten/',
+	'/examples/leaving-the-editor/',
+	'/examples/mcp-vs-fastapi/',
+	'/examples/own-your-remote/',
+	'/examples/steer-the-artifact/',
+];
+
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://thamiah.com',
+	site,
 	// Short links: thamiah.com/<name> sends people to the address on the right.
 	redirects: {
 		'/github': 'https://github.com/JRiesgo-05',
 		'/linkedin': 'https://www.linkedin.com/in/jerimiah-riesgo-598070190/',
 	},
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap({ customPages: staticPages.map((path) => site + path) })],
 	vite: { plugins: [publicFolderIndex] },
 	fonts: [
 		{
