@@ -25,6 +25,11 @@ const publicFolderIndex = {
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://jriesgo-05.github.io',
+	// Short links: thamiah.com/<name> sends people to the address on the right.
+	redirects: {
+		'/github': 'https://github.com/JRiesgo-05',
+		'/linkedin': 'https://www.linkedin.com/in/jerimiah-riesgo-598070190/',
+	},
 	integrations: [mdx(), sitemap()],
 	vite: { plugins: [publicFolderIndex] },
 	fonts: [
